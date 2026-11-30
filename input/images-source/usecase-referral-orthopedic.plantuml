@@ -9,7 +9,7 @@ participant Fulfiller
 
 activate Placer
 Placer -> Placer: POST [[StructureDefinition-ch-umzh-connect-servicerequest.html ServiceRequest]]\n([[ServiceRequest-ReferralOrthopedicSurgery.html ReferralOrthopedicSurgery]])
-Placer -> Fulfiller: POST [[StructureDefinition-ch-umzh-connect-coordinationtask.html Task]] ([[Task-TaskReferralOrthopedicSurgery.html basedOn/focus: ServiceRequest]])
+Placer -> Fulfiller: POST [[StructureDefinition-ch-umzh-connect-coordinationtask.html Task]] (basedOn/focus: [[ServiceRequest-ReferralOrthopedicSurgery.html ServiceRequest]])
 activate Fulfiller
 Fulfiller --> Placer: created
 deactivate Placer
