@@ -12,8 +12,8 @@ status: active # draft | active | retired | unknown
 license: CC0-1.0
 copyright: CC0-1.0
 jurisdiction: urn:iso:std:iso:3166#CHE
-date: 2026-06-12
-version: 1.0.0-ballot
+date: 2026-12-15
+version: 1.0.0
 fhirVersion: 4.0.1
 copyrightYear: 2024+
 releaseLabel: ballot # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -26,7 +26,8 @@ contact:
         value: https://umzhconnect.ch/
 
 dependencies:
-  ch.fhir.ig.ch-core: 7.0.0-ballot
+  ch.fhir.ig.ch-core: current
+  ch.fhir.ig.ch-term: current
   ch.fhir.ig.ch-emed: 6.0.0
   ch.fhir.ig.ch-etoc: 3.0.1
   ch.fhir.ig.ch-orf: 3.0.2
