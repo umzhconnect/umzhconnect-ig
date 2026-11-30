@@ -5,3 +5,7 @@ The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValue
 The extension http://hl7.org/fhir/StructureDefinition/regex|%
 The repeating element has a pattern. The pattern will apply to all the repeats (this has not been clear to all users)
 None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|%
+
+# The base template sets the IG parameter path-image-source, which the tools IG 1.3.0 does not define yet; to be ignored until a newer tools IG is released, see https://chat.fhir.org/#narrow/channel/179252-IG-creation/topic/IG.20publisher.203.2E0.2E7.3A.20new.20build.20error/with/644056903
+The System URI could not be determined for the code 'path-image-source' in the ValueSet 'http://hl7.org/fhir/tools/ValueSet/ig-parameters|1.3.0'
+The value provided ('path-image-source') was not found in the value set 'ig-parameters Codes ValueSet'%

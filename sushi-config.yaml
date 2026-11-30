@@ -50,6 +50,10 @@ pages:
     title: Reference Architecture
   security-implementation.md:
     title: Security Implementation
+  profiles.md:
+    title: Profiles
+  terminology.md:
+    title: Terminology
   changelog.md:
     title: Changelog
   guidance-interactions.md:
@@ -69,6 +73,8 @@ menu:
   Implementation Notes:
     Reference Architecture: guidance-reference-architecture.html
     Security Implementation: security-implementation.html
+  Profiles: profiles.html
+  Terminology: terminology.html
   Artifacts: artifacts.html
 
 # Parameters

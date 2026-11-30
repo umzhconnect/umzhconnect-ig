@@ -19,58 +19,9 @@ Comorbidities: The patient is already being treated for heart problems in cardio
 
 #### Overview
 
-```mermaid
-sequenceDiagram
-    title Referral - Orthopedic Surgery
+The resource names in the diagram link to the profiles and examples of this implementation guide.
 
-    participant Placer as Placer
-    participant Fulfiller as Fulfiller
-    activate Placer
-    Placer->>Placer: POST ServiceRequest-ReferralOrthopedicSurgery
-    Placer->>Fulfiller: POST Task (basedOn/focus: ServiceRequest-ReferralOrthopedicSurgery)
-    activate Fulfiller
-    Fulfiller-->>Placer: created
-    deactivate Placer
-    deactivate Fulfiller
-
-    Fulfiller->>Placer: GET Resources (Diagnoses, Medications, Reports)
-    activate Fulfiller
-    activate Placer
-    Placer-->>Fulfiller: return search results (Bundle)
-    deactivate Fulfiller
-    deactivate Placer
-
-    Fulfiller->>Fulfiller: Update Task<br/>(status: in-progress)
-
-    Note over Fulfiller: Request additional information<br/>(smoking status) via Questionnaire
-    Fulfiller->>Fulfiller: Update Task<br/>(businessStatus: awaiting-information,<br/>output: QuestionnaireSmokingStatus)
-    activate Fulfiller
-    Fulfiller-->>Placer: Notify Task updated
-    activate Placer
-    Placer->>Fulfiller: GET Task
-    Fulfiller-->>Placer: Return Task
-    Placer->>Fulfiller: GET Questionnaire by canonical
-    Fulfiller-->>Placer: Return QuestionnaireSmokingStatus
-    Placer-->>Placer: Practitioner fills out Questionnaire
-    Placer->>Placer: POST QuestionnaireResponse<br/>(basedOn: ServiceRequest-ReferralOrthopedicSurgery)
-    Placer->>Fulfiller: PUT Task (businessStatus: removed,<br/>input: absolute URL of QuestionnaireResponseSmokingStatus)
-    Fulfiller-->>Placer: updated
-    Fulfiller->>Placer: GET QuestionnaireResponse (absolute URL from Task.input)
-    Placer-->>Fulfiller: Return QuestionnaireResponseSmokingStatus
-    deactivate Placer
-    deactivate Fulfiller
-
-    Fulfiller->>Fulfiller: Update Task<br/>(status: completed, output: Report)
-    activate Fulfiller
-    Fulfiller-->>Placer: Notify Task updated
-    activate Placer
-    Placer->> Fulfiller: GET Task?_id=...&_include=Task:output-value-reference
-    Fulfiller-->>Placer: return result (Bundle)
-    deactivate Placer
-    deactivate Fulfiller
-
-
-```
+<div>{% include usecase-referral-orthopedic.svg %}</div>
 
 #### Field Sources
 

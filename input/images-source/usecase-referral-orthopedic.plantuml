@@ -1,0 +1,57 @@
+@startuml
+skinparam svgDimensionStyle false
+hide footbox
+
+title Referral - Orthopedic Surgery
+
+participant Placer
+participant Fulfiller
+
+activate Placer
+Placer -> Placer: POST [[StructureDefinition-ch-umzh-connect-servicerequest.html ServiceRequest]]\n([[ServiceRequest-ReferralOrthopedicSurgery.html ReferralOrthopedicSurgery]])
+Placer -> Fulfiller: POST [[StructureDefinition-ch-umzh-connect-coordinationtask.html Task]] ([[Task-TaskReferralOrthopedicSurgery.html basedOn/focus: ServiceRequest]])
+activate Fulfiller
+Fulfiller --> Placer: created
+deactivate Placer
+deactivate Fulfiller
+
+Fulfiller -> Placer: GET Resources ([[Condition-SuspectedACLRupture.html Diagnoses]], [[MedicationStatement-MedicationEntresto.html Medications]], [[DocumentReference-DocCardiologyAttachment.html Reports]])
+activate Fulfiller
+activate Placer
+Placer --> Fulfiller: return search results (Bundle)
+deactivate Fulfiller
+deactivate Placer
+
+Fulfiller -> Fulfiller: Update [[StructureDefinition-ch-umzh-connect-coordinationtask.html Task]]\n(status: in-progress)
+
+note over Fulfiller
+  Request additional information
+  (smoking status) via Questionnaire
+end note
+Fulfiller -> Fulfiller: Update [[Task-TaskReferralOrthopedicSurgeryUpdated.html Task]]\n(businessStatus: awaiting-information,\noutput: [[Questionnaire-QuestionnaireSmokingStatus.html QuestionnaireSmokingStatus]])
+activate Fulfiller
+Fulfiller --> Placer: Notify Task updated
+activate Placer
+Placer -> Fulfiller: GET [[Task-TaskReferralOrthopedicSurgeryUpdated.html Task]]
+Fulfiller --> Placer: Return Task
+Placer -> Fulfiller: GET Questionnaire by canonical
+Fulfiller --> Placer: Return [[Questionnaire-QuestionnaireSmokingStatus.html QuestionnaireSmokingStatus]]
+Placer --> Placer: Practitioner fills out Questionnaire
+Placer -> Placer: POST [[StructureDefinition-ch-umzh-connect-questionnaireresponse.html QuestionnaireResponse]]\n(basedOn: ServiceRequest-ReferralOrthopedicSurgery)
+Placer -> Fulfiller: PUT [[StructureDefinition-ch-umzh-connect-coordinationtask.html Task]] (businessStatus: removed,\ninput: absolute URL of QuestionnaireResponseSmokingStatus)
+Fulfiller --> Placer: updated
+Fulfiller -> Placer: GET QuestionnaireResponse (absolute URL from Task.input)
+Placer --> Fulfiller: Return [[QuestionnaireResponse-QuestionnaireResponseSmokingStatus.html QuestionnaireResponseSmokingStatus]]
+deactivate Placer
+deactivate Fulfiller
+
+Fulfiller -> Fulfiller: Update [[Task-TaskReferralOrthopedicSurgeryCompleted.html Task]]\n(status: completed, output: [[DocumentReference-DocDischargeReportOrthopedics.html Report]])
+activate Fulfiller
+Fulfiller --> Placer: Notify Task updated
+activate Placer
+Placer -> Fulfiller: GET Task?_id=...&_include=[[SearchParameter-ch-umzhconnectig-task-outputreference.html Task:output-value-reference]]
+Fulfiller --> Placer: return result (Bundle)
+deactivate Placer
+deactivate Fulfiller
+
+@enduml
