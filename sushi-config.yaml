@@ -28,9 +28,9 @@ contact:
 dependencies:
   ch.fhir.ig.ch-core: current
   ch.fhir.ig.ch-term: current
-  ch.fhir.ig.ch-emed: 6.0.0
-  ch.fhir.ig.ch-etoc: 3.0.1
-  ch.fhir.ig.ch-orf: 3.0.2
+  ch.fhir.ig.ch-emed: current # 6.0.1
+  ch.fhir.ig.ch-etoc: current # 3.0.2
+  ch.fhir.ig.ch-orf: current # 3.0.3
   hl7.fhir.uv.cow: 1.0.0-ballot
 pages:
   index.md:
