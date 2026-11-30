@@ -1,6 +1,6 @@
 All significant changes to this FHIR implementation guide are documented on this page.
 
-### Unreleased
+### 1.0.0 (2026-12-15)
 * [#113](https://github.com/umzhconnect/umzhconnect-ig/issues/113): Orthopedic referral sequence diagram — the resource names link to the profiles and examples
 * [#115](https://github.com/umzhconnect/umzhconnect-ig/issues/115): Add the Profiles and Terminology menus and pages
 * [#146](https://github.com/umzhconnect/umzhconnect-ig/issues/146): Guidance - Interactions, CapabilityStatement — Task polling: the Placer SHOULD add `_sort=-_lastUpdated` and MAY add `_count`. Questionnaire `read` is by logical id only. `versioning`, `conditionalCreate` and `conditionalUpdate` are set only on Task
