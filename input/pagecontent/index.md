@@ -22,7 +22,11 @@ These content areas are intended to be expandable in the future.
 This implementation guide is under informative ballot by [HL7 Switzerland](https://www.hl7.ch/) from August 4th, 2026 until September 30th, 2026.
 Please add your feedback via the 'Propose a change'-link in the footer.
 
-During the DSTU 1 ballot by [HL7 Switzerland](https://www.hl7.ch/) a negative comment was raised by Cistec AG ([#152](https://github.com/umzhconnect/umzhconnect-ig/issues/152), [#126](https://github.com/umzhconnect/umzhconnect-ig/issues/126)) which could not be resolved: the [Clinical Order Workflow (COW) Implementation Guide](https://hl7.org/fhir/uv/cow/2025May/) is still STU 1 and therefore not yet stable enough to serve as the basis for cantonal implementations, and the national recommendation is based on [CH ORF](https://fhir.ch/ig/ch-orf/index.html), which some vendors have partially implemented and which follows a different logic. A nationwide discussion on the procedure for exchanging data in the healthcare sector is requested. The IG authors think that the changes made after the ballot lay the foundation for this national discussion to start, in particular since SwissHDS also foresees the FHIR COW workflow for B2B communication.
+During the DSTU 1 ballot by [HL7 Switzerland](https://www.hl7.ch/) a negative comment was raised by Cistec AG ([#152](https://github.com/umzhconnect/umzhconnect-ig/issues/152), [#126](https://github.com/umzhconnect/umzhconnect-ig/issues/126)) which could not be resolved:
+
+> "The Clinical Order Workflows Implementation Guide is still in STU1 and is therefore not yet in a stable enough form to serve as the basis for cantonal implementations. Furthermore, the national recommendation is based on the CH ORF Implementation Guide, which has already been partially implemented by some vendors and employs a completely different logic. It would therefore make sense to hold a nationwide discussion on the procedure to be used for exchanging data in the healthcare sector in the future. Once cantonal solutions are developed, it will become difficult for vendors to meet all requirements."
+
+The IG authors think that the changes made after the ballot lay the foundation for the requested national discussion to start, in particular since SwissHDS also foresees the FHIR COW workflow for B2B communication.
 
 [Changelog](changelog.html) with significant changes, open and closed issues.
 
