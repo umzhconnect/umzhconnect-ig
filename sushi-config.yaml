@@ -16,7 +16,7 @@ date: 2026-12-15
 version: 1.0.0
 fhirVersion: 4.0.1
 copyrightYear: 2024+
-releaseLabel: ballot # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
+releaseLabel: trial-use # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
 publisher:
   name: UMZH Connect Team
 contact:
