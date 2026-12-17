@@ -1,6 +1,5 @@
 {
   "package-id": "ch.fhir.ig.ch-umzh-connect",
-  "ci-build": "https://build.fhir.org/ig/umzhconnect/umzhconnect-ig",
   "version": "1.0.0",
   "path": "http://fhir.ch/ig/ch-umzh-connect/1.0.0",
   "mode": "milestone",
