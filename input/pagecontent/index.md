@@ -17,6 +17,8 @@ Initial Use Cases focus on the following resource types which are based on the p
 
 These content areas are intended to be expandable in the future.
 
+<div markdown="1" class="stu-note">
+
 During the DSTU 1 ballot by [HL7 Switzerland](https://www.hl7.ch/) a negative comment was raised by Cistec AG ([#152](https://github.com/umzhconnect/umzhconnect-ig/issues/152), [#126](https://github.com/umzhconnect/umzhconnect-ig/issues/126)) which could not be resolved:
 
 > "The Clinical Order Workflows Implementation Guide is still in STU1 and is therefore not yet in a stable enough form to serve as the basis for cantonal implementations. Furthermore, the national recommendation is based on the CH ORF Implementation Guide, which has already been partially implemented by some vendors and employs a completely different logic. It would therefore make sense to hold a nationwide discussion on the procedure to be used for exchanging data in the healthcare sector in the future. Once cantonal solutions are developed, it will become difficult for vendors to meet all requirements."
@@ -24,6 +26,8 @@ During the DSTU 1 ballot by [HL7 Switzerland](https://www.hl7.ch/) a negative co
 The IG authors think that the changes made after the ballot lay the foundation for the requested national discussion to start, in particular since SwissHDS also foresees the FHIR COW workflow for B2B communication.
 
 [Changelog](changelog.html) with significant changes, open and closed issues.
+
+</div>
 **Download**: You can download this implementation guide in the [NPM package](https://confluence.hl7.org/display/FHIR/NPM+Package+Specification) format from [here](../package.tgz).
 
 ### Workflow orientation
